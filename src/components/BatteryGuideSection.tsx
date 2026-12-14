@@ -1,7 +1,13 @@
 import React from 'react';
 import { AlertOctagon, HelpCircle, ShieldAlert, Sparkles, Flame, CheckCircle, RefreshCw, MapPin } from 'lucide-react';
 
-export const BatteryGuideSection: React.FC = () => {
+interface BatteryGuideSectionProps {
+  onOpenRecycleModal?: (tab?: 'points' | 'impact' | 'guide') => void;
+}
+
+export const BatteryGuideSection: React.FC<BatteryGuideSectionProps> = ({
+  onOpenRecycleModal
+}) => {
   return (
     <section className="py-16 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,7 +19,7 @@ export const BatteryGuideSection: React.FC = () => {
             <span>Kiến Thức Năng Lượng Chuyên Sâu</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Cẩm Nang Phân Biệt & An Toàn Pin <span className="text-sky-500">H</span>battery
+            Cẩm Nang Phân Biệt & An Toàn Pin <span className="text-sky-500 font-black">H</span>Battery
           </h2>
           <p className="text-slate-600 text-sm mt-2">
             Hiểu rõ sự khác biệt giữa pin dùng 1 lần (Primary) và pin sạc (Secondary) giúp bạn chọn đúng loại, kéo dài tuổi thọ thiết bị và đảm bảo an toàn tuyệt đối.
@@ -87,7 +93,7 @@ export const BatteryGuideSection: React.FC = () => {
                 Nhận Diện Chữ <span className="text-sky-400">H</span> Xanh Da Trời
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Mỗi viên pin Hbattery chính hãng luôn có ký tự <strong className="text-sky-400">"H" màu xanh da trời</strong> sáng nét, màng niêm phong dập nổi công nghệ PowerLock và mã QR truy xuất xuất xưởng.
+                Mỗi viên pin HBattery chính hãng luôn có ký tự <strong className="text-sky-400">"H" màu xanh da trời</strong> sáng nét, màng niêm phong dập nổi công nghệ PowerLock và mã QR truy xuất xuất xưởng.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-bold text-sky-400">
@@ -104,10 +110,10 @@ export const BatteryGuideSection: React.FC = () => {
               <span>Hành Động Vì Môi Trường Xanh 2026</span>
             </div>
             <h3 className="text-2xl font-black text-white">
-              Chiến Dịch "Gom Pin Cũ - Đổi Năng Lượng Mới" Cùng <span className="text-sky-400">H</span>battery
+              Chiến Dịch "Gom Pin Cũ - Đổi Năng Lượng Mới" Cùng <span className="text-sky-400">H</span>Battery
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Một viên pin vứt bừa bãi có thể làm ô nhiễm 500 lít nước ngầm. Hbattery thiết lập hơn 300 điểm thu gom pin đã qua sử dụng trên khắp cả nước để xử lý nhiệt phân tiêu chuẩn quốc tế.
+              Một viên pin vứt bừa bãi có thể làm ô nhiễm 500 lít nước ngầm. HBattery thiết lập hơn 300 điểm thu gom pin đã qua sử dụng trên khắp cả nước để xử lý nhiệt phân tiêu chuẩn quốc tế.
             </p>
           </div>
 
@@ -116,12 +122,22 @@ export const BatteryGuideSection: React.FC = () => {
               <span className="text-emerald-400 font-bold block">Nhận ngay voucher -15%</span>
               <span className="text-slate-400 text-[11px]">Khi gom từ 10 viên pin cũ bất kỳ</span>
             </div>
-            <a
-              href="#catalog-section"
-              className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition-all shadow-lg shadow-emerald-500/20"
-            >
-              Xem Điểm Thu Gom & Đổi Mã
-            </a>
+            {onOpenRecycleModal ? (
+              <button
+                type="button"
+                onClick={() => onOpenRecycleModal('points')}
+                className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition-all shadow-lg shadow-emerald-500/20 cursor-pointer"
+              >
+                Xem Điểm Thu Gom & Đổi Mã
+              </button>
+            ) : (
+              <a
+                href="#battery-recycle-section"
+                className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition-all shadow-lg shadow-emerald-500/20"
+              >
+                Xem Điểm Thu Gom & Đổi Mã
+              </a>
+            )}
           </div>
         </div>
 

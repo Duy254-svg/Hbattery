@@ -7,10 +7,54 @@ interface BrandLogoProps {
   className?: string;
 }
 
+/**
+ * Thành phần chữ H đặc trưng của HBattery (màu xanh da trời, đậm nét)
+ */
+export const HLogoLetter: React.FC<{
+  className?: string;
+  glow?: boolean;
+}> = ({ className = '', glow = true }) => {
+  return (
+    <span className={`relative inline-flex items-center leading-none ${className}`}>
+      {/* Chữ H xanh da trời thuần túy, không có thanh ngang */}
+      <span className={`text-sky-400 font-black tracking-tight ${glow ? 'drop-shadow-[0_2px_12px_rgba(14,165,233,0.55)]' : ''}`}>
+        H
+      </span>
+    </span>
+  );
+};
+
+/**
+ * Hiển thị tên sản phẩm HBattery liền mạch, chuẩn typography:
+ * - Chữ H màu xanh da trời đặc trưng (inline, không bị lệch khi xuống dòng)
+ * - Chữ Battery viết hoa chữ B, dính liền khối với chữ H (HBattery)
+ * - Tự động định dạng cho mọi sản phẩm có chứa HBattery hoặc Hbattery
+ */
+export const FormattedProductName: React.FC<{
+  name: string;
+  className?: string;
+  hClassName?: string;
+}> = ({ name, className = '', hClassName = 'text-sky-500' }) => {
+  const trimmed = name.trim();
+  const match = trimmed.match(/^H[Bb]attery\s*(.*)$/);
+
+  if (match) {
+    return (
+      <span className={className}>
+        <span className={`font-black ${hClassName}`}>H</span>
+        <span>Battery</span>
+        {match[1] && <span> {match[1]}</span>}
+      </span>
+    );
+  }
+
+  return <span className={className}>{name}</span>;
+};
+
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showBadge = false,
-  darkText = false,
+  darkText = true,
   className = ''
 }) => {
   const sizeClasses = {
@@ -20,51 +64,28 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     xl: 'text-4xl md:text-5xl tracking-tight'
   };
 
-  const badgeSizeClasses = {
-    sm: 'text-[9px] px-1.5 py-0.5',
-    md: 'text-[10px] px-2 py-0.5',
-    lg: 'text-xs px-2.5 py-1',
-    xl: 'text-xs px-3 py-1'
-  };
-
   return (
-    <div className={`inline-flex items-center gap-2 select-none ${className}`}>
-      {/* Battery icon badge with glowing blue H */}
+    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+      {/* Clean H icon badge */}
       <div className="relative flex items-center justify-center">
-        <div className="relative flex items-center bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-lg p-1.5 shadow-md border border-slate-700/60">
-          <div className="flex items-center gap-0.5 px-1 font-black leading-none">
-            {/* The signature sky blue H */}
-            <span className="text-sky-400 font-extrabold text-lg drop-shadow-[0_0_8px_rgba(56,189,248,0.7)]">
-              H
-            </span>
-          </div>
-          {/* Battery positive nub */}
-          <div className="w-1 h-2 bg-slate-400 rounded-r-xs ml-0.5"></div>
+        <div className="relative flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl px-2.5 py-1.5 shadow-md border border-slate-700/80">
+          <HLogoLetter className="text-xl" glow={true} />
         </div>
       </div>
 
       <div className="flex flex-col">
         <div className={`font-black flex items-center ${sizeClasses[size]}`}>
-          {/* EXPLICIT REQUIREMENT: Letter 'H' in sky-blue (xanh da trời) */}
-          <span className="text-sky-400 font-black tracking-tighter drop-shadow-[0_2px_10px_rgba(14,165,233,0.35)]">
-            H
-          </span>
-          <span className={`${darkText ? 'text-slate-900' : 'text-slate-900 dark:text-white'} tracking-tight font-extrabold`}>
-            battery
+          <HLogoLetter glow={true} />
+          <span className={`${darkText ? 'text-slate-900' : 'text-white'} tracking-tight font-extrabold`}>
+            Battery
           </span>
         </div>
         {showBadge && (
-          <span className="text-[10px] uppercase font-bold tracking-widest text-sky-500 font-mono -mt-1">
+          <span className={`text-[10px] uppercase font-bold tracking-widest -mt-1 ${darkText ? 'text-sky-600' : 'text-sky-400'}`}>
             Energy Ecosystem
           </span>
         )}
       </div>
-
-      {showBadge && (
-        <span className={`inline-flex items-center font-bold rounded-full bg-sky-500/10 text-sky-600 border border-sky-400/30 ${badgeSizeClasses[size]}`}>
-          CHÍNH HÃNG
-        </span>
-      )}
     </div>
   );
 };

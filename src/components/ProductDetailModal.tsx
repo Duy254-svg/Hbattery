@@ -1,6 +1,7 @@
 import React from 'react';
 import { BatteryProduct, PackOption } from '../types/battery';
 import { BatteryVisual } from './BatteryVisual';
+import { FormattedProductName } from './BrandLogo';
 import { X, ShieldCheck, Zap, AlertTriangle, CheckCircle, ShoppingCart, Star, Calendar, Thermometer, Layers, Truck, Plus, Minus, ArrowRight } from 'lucide-react';
 
 interface ProductDetailModalProps {
@@ -66,7 +67,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <span className="bg-sky-500/20 text-sky-300 border border-sky-400/40 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">
                   {product.series}
                 </span>
-                <span className="bg-slate-800 text-slate-300 font-mono text-xs px-2.5 py-1 rounded-full border border-slate-700">
+                <span className="bg-slate-800 text-slate-300 tabular-nums text-xs px-2.5 py-1 rounded-full border border-slate-700">
                   Mã IEC: {product.code}
                 </span>
                 {product.isRechargeable ? (
@@ -83,17 +84,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Product Title with sky blue H */}
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight">
-                <span className="text-sky-400 font-black drop-shadow-[0_0_12px_rgba(56,189,248,0.7)]">
-                  H
-                </span>
-                <span>{product.name.replace(/^Hbattery\s*/, 'battery ')}</span>
+                <FormattedProductName name={product.name} hClassName="text-sky-400" />
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
                 {product.tagline}
               </p>
 
-              {/* Big, Prestigious Battery Visual Centerpiece */}
+              {/* Battery Visual Centerpiece */}
               <div className="my-8 sm:my-12 flex justify-center items-center py-4">
                 <div className="transform scale-125 sm:scale-135 transition-transform">
                   <BatteryVisual
@@ -170,7 +168,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
                 <div className="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
                   <span className="text-slate-400 text-xs block mb-1">Hạn lưu kho</span>
-                  <strong className="text-amber-400 font-black text-lg">{product.shelfLifeYears} Năm</strong>
+                  <strong className="text-amber-400 font-black text-lg">
+                    {product.shelfLifeText || (product.shelfLifeYears < 1 ? `${Math.round(product.shelfLifeYears * 12)} Tháng` : `${product.shelfLifeYears} Năm`)}
+                  </strong>
                 </div>
                 <div className="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
                   <span className="text-slate-400 text-xs block mb-1">Dải nhiệt độ</span>
@@ -281,7 +281,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 className="flex items-center justify-center gap-2.5 py-4 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-slate-950 font-black text-sm sm:text-base transition-all shadow-xl shadow-sky-500/25 cursor-pointer transform hover:-translate-y-0.5"
               >
                 <Zap className="w-5 h-5 text-slate-950 fill-slate-950" />
-                <span>Mua ngay</span>
+                <span>Chọn đặt hàng ngay</span>
                 <ArrowRight className="w-4 h-4 text-slate-950" />
               </button>
             </div>

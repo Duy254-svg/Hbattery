@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Zap, Award, ArrowRight, CheckCircle2, ShoppingBag } from 'lucide-react';
 import { BatterySize } from '../types/battery';
+import { HLogoLetter } from './BrandLogo';
 
 interface HeroBannerProps {
   onFilterSize: (size: BatterySize | 'all') => void;
@@ -24,7 +25,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             {/* Brand badge note */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-500/30 text-sky-300 text-xs font-semibold backdrop-blur-xs">
               <span className="w-2 h-2 rounded-full bg-sky-400"></span>
-              <span className="text-slate-200">Thương hiệu pin Hbattery chính hãng</span>
+              <span className="text-slate-200">Thương hiệu pin HBattery chính hãng</span>
               <span className="bg-sky-500/20 text-sky-300 text-[10px] px-2 py-0.5 rounded-full font-bold">
                 Chính Hãng 100%
               </span>
@@ -33,16 +34,14 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             {/* Main Headline with clear sky-blue H emphasis */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
               Hệ Sinh Thái Pin & Năng Lượng Đột Phá{' '}
-              <span className="inline-block relative">
-                <span className="text-sky-400 font-black drop-shadow-[0_0_20px_rgba(56,189,248,0.7)]">
-                  H
-                </span>
-                <span className="text-white font-black">battery</span>
+              <span className="inline-flex items-center gap-1 relative">
+                <HLogoLetter />
+                <span className="text-white font-black">Battery</span>
               </span>
             </h1>
 
             <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed">
-              Hệ sinh thái toàn diện: <strong className="text-white font-bold">Pin dùng 1 lần</strong>, <strong className="text-sky-400 font-bold">Pin sạc Ni-MH / Li-ion / Na-ion</strong>, <strong className="text-amber-400 font-bold">Pin năng lượng mặt trời Solar</strong> và <strong className="text-emerald-400 font-bold">Ắc quy lưu điện LiFePO4 / VRLA AGM</strong>. Cam kết điện thế ổn định, chống rò rỉ 100% - bảo vệ tuyệt đối thiết bị của bạn.
+              Hệ sinh thái toàn diện: <strong className="text-white font-bold">Pin dùng 1 lần</strong>, <strong className="text-sky-400 font-bold">Pin sạc Li-ion / Na-ion / LiPo</strong>, <strong className="text-cyan-400 font-bold">Pin Thể Rắn (Solid-State)</strong>, <strong className="text-amber-400 font-bold">Pin năng lượng mặt trời Solar</strong> và <strong className="text-emerald-400 font-bold">Ắc quy lưu điện LiFePO4 / VRLA AGM</strong>. Cam kết điện thế ổn định, chống rò rỉ 100% - bảo vệ tuyệt đối thiết bị của bạn.
             </p>
 
             {/* Key trust bullets */}
@@ -64,11 +63,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             {/* Direct CTAs */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-3">
               <a
-                href="#catalog-section"
+                href="#category-directory-section"
                 className="flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-slate-950 font-black text-sm md:text-base transition-all shadow-[0_10px_25px_rgba(14,165,233,0.35)] transform hover:-translate-y-0.5 cursor-pointer"
               >
                 <ShoppingBag className="w-5 h-5 text-slate-950" />
-                <span>Khám Phá Toàn Bộ Sản Phẩm</span>
+                <span>Chọn Loại Pin &amp; Ắc Quy</span>
                 <ArrowRight className="w-4 h-4 text-slate-950" />
               </a>
               <a
@@ -83,11 +82,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             {/* Quick size selection chips */}
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs">
               <span className="text-slate-400 font-semibold">Chọn nhanh:</span>
-              {(['AA', 'AAA', '18650', '21700', 'CR2032', '9V', '12V-7.2Ah', 'LiFePO4-12V', 'Solar-60W', 'Solar-100W', 'Na-18650', 'Sub-C'] as BatterySize[]).map((sz) => (
+              {(['AA', 'AAA', 'FR20', 'ER14505', '18650', '21700', 'CR2032', '9V', '12V-7.2Ah', 'Na-12V-100Ah', 'LiFePO4-12V', 'Solar-100W'] as BatterySize[]).map((sz) => (
                 <button
                   key={sz}
                   onClick={() => onFilterSize(sz)}
-                  className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-300 font-mono font-bold border border-slate-700 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-300 tabular-nums font-bold border border-slate-700 transition-colors cursor-pointer"
                 >
                   {sz}
                 </button>
@@ -107,7 +106,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     Độc Quyền Nhãn Hiệu
                   </span>
                 </div>
-                <div className="text-xs font-mono text-slate-400">
+                <div className="text-xs tabular-nums text-slate-400">
                   PRIMARY & VRLA CELLS
                 </div>
               </div>
@@ -124,11 +123,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     </div>
                     <div className="text-center">
                       <span className="text-sky-400 font-black text-xs">H</span>
-                      <div className="text-[7px] text-white font-mono font-bold">9V</div>
+                      <div className="text-[7px] text-white tabular-nums font-bold">9V</div>
                     </div>
                     <div className="text-[7px] text-sky-400 text-center font-bold">BLOCK</div>
                   </div>
-                  <span className="text-[10px] text-slate-400 mt-2 font-mono font-bold">Pin 9V</span>
+                  <span className="text-[10px] text-slate-400 mt-2 tabular-nums font-bold">Pin 9V</span>
                 </div>
 
                 {/* 2. AA Center Star Cell */}
@@ -138,9 +137,9 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     <div className="text-center my-auto">
                       <div className="flex items-center justify-center">
                         <span className="text-sky-400 font-black text-lg drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]">H</span>
-                        <span className="text-white font-extrabold text-[10px]">battery</span>
+                        <span className="text-white font-extrabold text-[10px]">Battery</span>
                       </div>
-                      <div className="bg-sky-500/30 text-sky-300 text-[8px] font-mono font-bold px-1 py-0.5 rounded-xs mt-1">
+                      <div className="bg-sky-500/30 text-sky-300 text-[8px] tabular-nums font-bold px-1 py-0.5 rounded-xs mt-1">
                         ULTRA AA
                       </div>
                     </div>
@@ -158,11 +157,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     </div>
                     <div className="text-center">
                       <span className="text-sky-400 font-black text-xs">H</span>
-                      <div className="text-[7px] text-white font-mono font-bold">12V-7.2Ah</div>
+                      <div className="text-[7px] text-white tabular-nums font-bold">12V-7.2Ah</div>
                     </div>
                     <div className="text-[6px] text-sky-400 text-center uppercase font-bold">ẮC QUY</div>
                   </div>
-                  <span className="text-[10px] text-slate-400 mt-2 font-mono font-bold">Ắc Quy Khô</span>
+                  <span className="text-[10px] text-slate-400 mt-2 tabular-nums font-bold">Ắc Quy Khô</span>
                 </div>
 
               </div>

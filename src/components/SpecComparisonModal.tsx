@@ -74,6 +74,18 @@ export const SpecComparisonModal: React.FC<SpecComparisonModalProps> = ({
       economy: 'Giá rẻ nhất thị trường'
     },
     {
+      type: 'Kẽm - Sắt Gel Sinh Thái (Zn-Fe Gel)',
+      badge: 'Chống Rò Rỉ Tuyệt Đối',
+      voltage: '1.5V Chuẩn',
+      capacity: '145 mAh - 400 mAh',
+      shelfLife: '8 Tháng',
+      temperature: '-10°C đến 45°C',
+      weight: 'Nhẹ',
+      bestFor: 'Đồng hồ treo tường, Remote điều hòa, Bút cảm ứng Surface AAAA, Cân điện tử',
+      antiLeak: 'Điện phân dạng Gel dẻo cô đặc triệt tiêu hoàn toàn rò rỉ dung dịch',
+      economy: 'Kinh tế & 100% thân thiện môi trường sinh thái'
+    },
+    {
       type: 'Kẽm Khí (Zinc-Air)',
       badge: 'Y Tế Máy Trợ Thính',
       voltage: '1.45V',
@@ -123,27 +135,51 @@ export const SpecComparisonModal: React.FC<SpecComparisonModalProps> = ({
     },
     {
       type: 'Pin & Ắc Quy Natri-ion (Na-Ion Sạc Lại)',
-      badge: 'Sạc Lại 3,500 Lần (-40°C)',
-      voltage: '3.1V',
-      capacity: '1,500 - 10,000 mAh',
-      shelfLife: '3,500+ Chu kỳ sạc nạp (12 năm)',
+      badge: 'Sạc Lại 10,000 Lần (-40°C)',
+      voltage: '3.1V / 12V (1kAh)',
+      capacity: '1,500 mAh - 1kAh (1,000Ah / 12 kWh)',
+      shelfLife: 'Đến 40 Năm (10,000+ chu kỳ)',
       temperature: '-40°C đến 80°C (Băng tuyết)',
       weight: 'Trung bình',
-      bestFor: 'Kho lạnh, Trạm quan trắc núi cao, Đèn dã ngoại băng tuyết, Trạm ESS',
+      bestFor: 'Kho lạnh, Trạm quan trắc núi cao, Đèn dã ngoại băng tuyết, Trạm ESS 1kAh',
       antiLeak: 'Không dùng kim loại hiếm, chống cháy nổ tuyệt đối khi đâm thủng',
       economy: 'Sạc siêu nhanh 15 phút đạt 80%'
     },
     {
       type: 'Pin Lưu Trữ LiFePO4',
-      badge: '6,000 Chu Kỳ Bluetooth',
-      voltage: '12.8V / 25.6V / 51.2V',
-      capacity: '100Ah (1.28kWh - 5.12kWh)',
-      shelfLife: '15 Năm (6,000 chu kỳ)',
+      badge: '12,000 Chu Kỳ Bluetooth',
+      voltage: '12V (1kAh) / 12.8V / 25.6V / 51.2V',
+      capacity: '100Ah - 1kAh (1,000Ah / 12.8 kWh)',
+      shelfLife: 'Đến 40 Năm (12,000 chu kỳ)',
       temperature: '-20°C đến 65°C',
       weight: 'Nhẹ hơn 65% so với ắc quy chì',
-      bestFor: 'Xe RV dã ngoại, Thuyền cano, Điện mặt trời gia đình, Powerwall treo tường',
+      bestFor: 'Xe RV dã ngoại, Thuyền cano, Điện mặt trời gia đình, Trạm nguồn 1kAh Titan',
       antiLeak: 'Hóa học Lithium Sắt Photphat không thể bắt lửa, Smart BMS thông minh',
-      economy: 'Tuổi thọ 15 năm - đầu tư 1 lần dùng trọn đời'
+      economy: 'Tuổi thọ 40 năm - đầu tư 1 lần dùng trọn đời'
+    },
+    {
+      type: 'Pin LiPo (Lithium Polymer Xả Cao)',
+      badge: 'Dòng Xả Khủng 60C - 150C',
+      voltage: '3.7V - 22.2V (1S - 6S)',
+      capacity: '600 - 5,000 mAh',
+      shelfLife: '600 - 800 Chu kỳ sạc',
+      temperature: '-10°C đến 65°C',
+      weight: 'Siêu nhẹ dạng túi dẹt mỏng',
+      bestFor: 'Flycam Drone đua FPV, Xe RC điều khiển từ xa, Kính VR, Thiết bị IoT siêu mỏng',
+      antiLeak: 'Màng Polymer xếp lớp chân không nhiều lớp chống phù rộp',
+      economy: 'Chuyên dụng tải dòng cực đại bứt tốc'
+    },
+    {
+      type: 'Pin Thể Rắn (All-Solid-State ASSB)',
+      badge: 'Đỉnh Cao 500Wh/kg • 15,000 Chu Kỳ',
+      voltage: '3.8V (Cell) hoặc 12V (1kAh) - 51.2V (Pack)',
+      capacity: '5,000 mAh đến 1kAh (1,000Ah / 12 kWh)',
+      shelfLife: 'Đến 40 Năm (15,000 chu kỳ nạp xả)',
+      temperature: '-50°C đến 120°C (Băng giá & Nắng gắt)',
+      weight: 'Siêu nhẹ (Nhẹ hơn 75% ắc quy chì)',
+      bestFor: 'Xe ô tô điện EV tương lai, Hàng không vũ trụ, Du thuyền, Trạm năng lượng sạch 1kAh',
+      antiLeak: 'Chất điện phân gốm rắn hoàn toàn, triệt tiêu 100% rủi ro cháy nổ kể cả khi bị đâm thủng',
+      economy: 'Sạc siêu tốc, độ bền thế kỷ 40 năm'
     },
     {
       type: 'Pin Năng Lượng Mặt Trời Solar',
@@ -171,7 +207,7 @@ export const SpecComparisonModal: React.FC<SpecComparisonModalProps> = ({
               <span>Bảng Đối Chiếu Thông Số Tiêu Chuẩn Kỹ Thuật</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              So Sánh Các Dòng Pin & Ắc Quy <span className="text-sky-400">H</span>battery
+              So Sánh Các Dòng Pin & Ắc Quy <span className="text-sky-400 font-black">H</span>Battery
             </h2>
             <p className="text-slate-400 text-xs sm:text-sm mt-1 max-w-2xl">
               Định vị chính xác công nghệ pin và ắc quy theo từng ứng dụng thực tế, đảm bảo an toàn tuyệt đối 100% không lo cháy nổ hay rò rỉ.
@@ -215,7 +251,7 @@ export const SpecComparisonModal: React.FC<SpecComparisonModalProps> = ({
                   <td className="p-3.5 align-top font-bold text-amber-400">
                     {row.shelfLife}
                   </td>
-                  <td className="p-3.5 align-top text-slate-300 font-mono text-xs">
+                  <td className="p-3.5 align-top text-slate-300 tabular-nums text-xs">
                     {row.temperature}
                   </td>
                   <td className="p-3.5 align-top text-slate-300 max-w-xs leading-relaxed font-medium">

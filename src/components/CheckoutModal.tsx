@@ -1,5 +1,6 @@
 import React from 'react';
 import { CartItem, BatteryProduct } from '../types/battery';
+import { FormattedProductName } from './BrandLogo';
 import { X, CheckCircle2, QrCode, CreditCard, Banknote, ShieldCheck, Truck, Lock, ShoppingBag, User, MapPin, Sparkles } from 'lucide-react';
 
 interface CheckoutModalProps {
@@ -26,6 +27,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [address, setAddress] = React.useState('');
   const [city, setCity] = React.useState('TP. Hồ Chí Minh');
   const [notes, setNotes] = React.useState('');
+  const [hasOldBatteries, setHasOldBatteries] = React.useState(false);
   const [paymentMethod, setPaymentMethod] = React.useState<'cod' | 'vietqr' | 'card'>('cod');
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState('');
@@ -86,6 +88,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         phone,
         address: `${address}, ${city}`,
         notes,
+        hasOldBatteries,
         paymentMethod,
         total,
         subtotal,
@@ -119,7 +122,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <span>Thanh Toán An Toàn Bảo Mật SSL</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">
-              Xác Nhận Đặt Mua Pin <span className="text-sky-400">H</span>battery
+              Xác Nhận Đặt Mua Pin <span className="text-sky-400">H</span>Battery
             </h2>
           </div>
 
@@ -302,6 +305,32 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   className="w-full text-sm p-3 rounded-xl border border-slate-200 focus:border-sky-500 outline-none"
                 />
               </div>
+
+              {/* Green Battery Recycling Checkbox */}
+              <div className="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200 space-y-2">
+                <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={hasOldBatteries}
+                    onChange={(e) => setHasOldBatteries(e.target.checked)}
+                    className="w-4 h-4 rounded-sm text-emerald-600 focus:ring-emerald-500 mt-0.5 accent-emerald-600 cursor-pointer"
+                  />
+                  <div className="text-xs">
+                    <span className="font-bold text-emerald-950 block">
+                      Gửi pin cũ cho Shipper HBattery thu gom tái chế (Miễn phí 100%)
+                    </span>
+                    <span className="text-[11px] text-emerald-800 block mt-0.5">
+                      Shipper sẽ mang túi bảo ôn chuyên dụng đến nhận pin cũ đã dán cách điện khi giao hàng.
+                    </span>
+                  </div>
+                </label>
+                {hasOldBatteries && (
+                  <div className="text-[11px] font-bold text-emerald-700 bg-white/80 p-2 rounded-lg border border-emerald-300 flex items-center gap-1.5 animate-in fade-in duration-200">
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Cảm ơn bạn! Đơn hàng này được cộng +50 điểm Xanh HBattery Green Circle.</span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Right: Payment Method & Order Review */}
@@ -388,7 +417,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="p-4 bg-slate-900 text-white rounded-2xl text-xs space-y-2 border border-slate-800">
                   <div className="flex items-center justify-between">
                     <span className="text-sky-400 font-bold">MÃ VIETQR TỰ ĐỘNG</span>
-                    <span className="font-mono text-slate-400">MBBank • 098888HBAT</span>
+                    <span className="tabular-nums text-slate-400">MBBank • 098888HBAT</span>
                   </div>
                   <div className="flex items-center gap-3 bg-white p-2.5 rounded-xl text-slate-900">
                     <div className="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center border border-slate-300">
@@ -397,7 +426,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <div className="text-[11px] space-y-0.5">
                       <div>Chủ TK: <strong>CTY TNHH HBATTERY VIETNAM</strong></div>
                       <div>Số tiền: <strong className="text-sky-600 text-sm">{total.toLocaleString('vi-VN')}₫</strong></div>
-                      <div>Cú pháp: <span className="font-mono font-bold bg-slate-100 px-1 py-0.5 rounded-xs">{orderCode}</span></div>
+                      <div>Cú pháp: <span className="tabular-nums font-bold bg-slate-100 px-1 py-0.5 rounded-xs">{orderCode}</span></div>
                     </div>
                   </div>
                 </div>
@@ -417,7 +446,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     return (
                       <div key={`${item.productId}-${item.packId}`} className="pt-1 flex justify-between">
                         <span className="truncate pr-2">
-                          <strong className="text-sky-600">H</strong>{product.name.replace(/^Hbattery\s*/, 'battery ')} ({pack.name}) x{item.quantity}
+                          <FormattedProductName name={product.name} hClassName="text-sky-600" /> ({pack.name}) x{item.quantity}
                         </span>
                         <span className="font-bold text-slate-900 shrink-0">
                           {(pack.price * item.quantity).toLocaleString('vi-VN')}₫
@@ -457,7 +486,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span>Cam kết 100% pin Hbattery nguyên seal tem chống giả.</span>
+              <span>Cam kết 100% pin HBattery nguyên seal tem chống giả.</span>
             </div>
 
             <div className="flex items-center gap-3 w-full sm:w-auto">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { FormattedProductName } from './BrandLogo';
 import { CheckCircle2, PackageCheck, Truck, ShieldCheck, Recycle, PhoneCall, Copy, Check } from 'lucide-react';
 
 interface OrderSuccessModalProps {
@@ -33,11 +34,11 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-sky-300 text-xs font-semibold mb-2">
             <span>Đặt hàng thành công tại</span>
             <span className="text-sky-400 font-extrabold">H</span>
-            <span>battery</span>
+            <span>Battery</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black text-white">
-            Cảm Ơn Quý Khách Đã Lựa Chọn <span className="text-sky-400">H</span>battery!
+            Cảm Ơn Quý Khách Đã Lựa Chọn <span className="text-sky-400">H</span>Battery!
           </h2>
           <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-md mx-auto">
             Đơn hàng đã được tiếp nhận và đóng gói theo tiêu chuẩn bảo vệ pin chuyên dụng.
@@ -45,7 +46,7 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
 
           <div className="mt-4 inline-flex items-center gap-2 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700 text-sm">
             <span className="text-slate-400 text-xs">Mã đơn hàng:</span>
-            <span className="font-mono font-black text-sky-400 text-base">{order.orderCode}</span>
+            <span className="tabular-nums font-black text-sky-400 text-base">{order.orderCode}</span>
             <button
               onClick={handleCopy}
               className="ml-2 text-slate-400 hover:text-white transition-colors p-1"
@@ -91,7 +92,9 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
               {order.items?.map((item: any, idx: number) => (
                 <div key={idx} className="py-2 first:pt-0 last:pb-0 flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-slate-800">{item.productName}</span>
+                    <span className="font-bold text-slate-800">
+                      <FormattedProductName name={item.productName} hClassName="text-sky-600" />
+                    </span>
                     <span className="text-slate-500 block text-[11px]">{item.packName} • Số lượng: {item.quantity}</span>
                   </div>
                   <span className="font-bold text-slate-900">
@@ -106,10 +109,10 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
           <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 space-y-2">
             <div className="flex items-center gap-2 font-bold text-emerald-800">
               <Recycle className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Chương Trình Thu Hồi Pin Cũ Của Hbattery Vì Môi Trường</span>
+              <span>Chương Trình Thu Hồi Pin Cũ Của HBattery Vì Môi Trường</span>
             </div>
             <p className="text-[11px] leading-relaxed text-emerald-800">
-              Pin dùng 1 lần sau khi cạn kiệt, xin quý khách gom vào lọ thủy tinh hoặc hộp giấy khô ráo. Bạn có thể mang đến bất kỳ điểm nhận pin Hbattery trên toàn quốc hoặc gửi lại cho shipper trong lần đặt hàng tiếp theo để nhận voucher giảm giá 15%!
+              Pin dùng 1 lần sau khi cạn kiệt, xin quý khách gom vào lọ thủy tinh hoặc hộp giấy khô ráo. Bạn có thể mang đến bất kỳ điểm nhận pin HBattery trên toàn quốc hoặc gửi lại cho shipper trong lần đặt hàng tiếp theo để nhận voucher giảm giá 15%!
             </p>
           </div>
 

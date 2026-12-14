@@ -8,8 +8,8 @@ export const CustomerReviews: React.FC = () => {
       role: 'Chủ tiệm Khóa & Smartkey ô tô, Q.5 TP.HCM',
       avatar: 'VT',
       rating: 5,
-      product: 'Hbattery CR2032 3V Coin Master',
-      comment: 'Cửa hàng mình làm chìa khóa xe Honda SH, Toyota, Mazda đã thay hơn 2,000 viên CR2032 của Hbattery. Khách toàn khen bấm từ khoảng cách 15m vẫn nhạy cực kỳ, pin xài gần 3 năm vẫn chưa báo yếu. Đặc biệt không hề bị ố hay rỉ viền.',
+      product: 'HBattery CR2032 3V Coin Master',
+      comment: 'Cửa hàng mình làm chìa khóa xe Honda SH, Toyota, Mazda đã thay hơn 2,000 viên CR2032 của HBattery. Khách toàn khen bấm từ khoảng cách 15m vẫn nhạy cực kỳ, pin xài gần 3 năm vẫn chưa báo yếu. Đặc biệt không hề bị ố hay rỉ viền.',
       date: '3 ngày trước'
     },
     {
@@ -17,8 +17,8 @@ export const CustomerReviews: React.FC = () => {
       role: 'Trưởng ban quản trị chung cư, Hà Nội',
       avatar: 'TH',
       rating: 5,
-      product: 'Hbattery Ultra Alkaline AA (LR6)',
-      comment: 'Khóa cửa vân tay chung cư Kaadas nhà tôi từng bị chảy nước do dùng pin con ó rẻ tiền, suýt phải thay cả cụm khóa 7 triệu. Sau khi đổi sang thùng Hbattery Ultra Alkaline AA, kiểm tra hộc pin sau 14 tháng vẫn sáng bóng, sạch bong.',
+      product: 'HBattery Ultra Alkaline AA (LR6)',
+      comment: 'Khóa cửa vân tay chung cư Kaadas nhà tôi từng bị chảy nước do dùng pin con ó rẻ tiền, suýt phải thay cả cụm khóa 7 triệu. Sau khi đổi sang thùng HBattery Ultra Alkaline AA, kiểm tra hộc pin sau 14 tháng vẫn sáng bóng, sạch bong.',
       date: '1 tuần trước'
     },
     {
@@ -26,7 +26,7 @@ export const CustomerReviews: React.FC = () => {
       role: 'Nhiếp ảnh gia tự do & Du lịch dã ngoại',
       avatar: 'HL',
       rating: 5,
-      product: 'Hbattery Extreme Lithium AA (FR6)',
+      product: 'HBattery Extreme Lithium AA (FR6)',
       comment: 'Dòng pin Lithium dùng 1 lần này thực sự vô đối! Hồi đèn flash chụp đám cưới chỉ 1.2s, lại nhẹ như lông vũ. Tôi đem đi leo Fansipan thời tiết -2 độ C vẫn bắn liên thanh cả ngàn tấm không hề tụt điện áp.',
       date: '2 tuần trước'
     },
@@ -35,8 +35,8 @@ export const CustomerReviews: React.FC = () => {
       role: 'Cán bộ hưu trí 72 tuổi, Hải Phòng',
       avatar: 'VT',
       rating: 5,
-      product: 'Hbattery SoundPro Zinc-Air A312',
-      comment: 'Tôi đeo máy trợ thính Signia 6 năm nay. Pin A312 của Hbattery có miếng dán màu nâu dễ bóc, lắp vào máy nghe tiếng trong vắt, không bị ù tai hay chập chờn khi ra trời gió. Con trai tôi hay đặt cả hộp 30 viên về dùng dần.',
+      product: 'HBattery SoundPro Zinc-Air A312',
+      comment: 'Tôi đeo máy trợ thính Signia 6 năm nay. Pin A312 của HBattery có miếng dán màu nâu dễ bóc, lắp vào máy nghe tiếng trong vắt, không bị ù tai hay chập chờn khi ra trời gió. Con trai tôi hay đặt cả hộp 30 viên về dùng dần.',
       date: '1 tháng trước'
     }
   ];
@@ -52,7 +52,7 @@ export const CustomerReviews: React.FC = () => {
               Khách Hàng Đánh Giá
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-              Hơn 45,000+ Khách Hàng Tin Dùng <span className="text-sky-500 font-black">H</span>battery
+              Hơn 45,000+ Khách Hàng Tin Dùng <span className="text-sky-500 font-black">H</span>Battery
             </h2>
           </div>
 

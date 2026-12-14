@@ -1,6 +1,7 @@
 import React from 'react';
 import { BatteryProduct, PackOption } from '../types/battery';
 import { BatteryVisual } from './BatteryVisual';
+import { FormattedProductName } from './BrandLogo';
 import { 
   Calculator, 
   Clock, 
@@ -239,7 +240,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
     let tempFactor = 1.0;
     if (ambientTemp === 'cold') {
       // Lithium handles cold much better than Alkaline / Carbon
-      if (selectedProduct.chemistry === 'lithium-primary' || selectedProduct.chemistry === 'na-ion') {
+      if (selectedProduct.chemistry === 'lithium-primary' || selectedProduct.chemistry === 'li-socl2' || selectedProduct.chemistry === 'na-ion') {
         tempFactor = 0.95;
       } else if (selectedProduct.chemistry === 'li-ion') {
         tempFactor = 0.85;
@@ -277,7 +278,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
 
     // For rechargeable batteries, also calculate cycle life
     const isRechargeable = selectedProduct.isRechargeable || ['nimh', 'nicd', 'li-ion', 'lifepo4', 'na-ion', 'lead-acid-vrla'].includes(selectedProduct.chemistry);
-    const cycles = selectedProduct.rechargeCycles || (selectedProduct.chemistry === 'lifepo4' ? 6000 : selectedProduct.chemistry === 'li-ion' ? 1200 : selectedProduct.chemistry === 'nimh' ? 2100 : selectedProduct.chemistry === 'nicd' ? 1000 : 500);
+    const cycles = selectedProduct.rechargeCycles || (selectedProduct.chemistry === 'lifepo4' ? 6000 : selectedProduct.chemistry === 'na-ion' ? 4000 : selectedProduct.chemistry === 'li-ion' ? 1200 : selectedProduct.chemistry === 'nimh' ? 2100 : selectedProduct.chemistry === 'nicd' ? 1000 : 600);
 
     const totalRechargeLifespanYears = Math.min(15, Math.round((cycles * daysExpected) / 365 * 10) / 10);
 
@@ -306,19 +307,19 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-xs font-black uppercase tracking-wider mb-2">
             <Calculator className="w-3.5 h-3.5" />
-            <span>Hbattery Smart Lab • Đo Lường Tuổi Thọ Pin Chuẩn Xác</span>
+            <span>HBattery Smart Lab • Đo Lường Tuổi Thọ Pin Chuẩn Xác</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight flex flex-wrap items-center gap-2 text-white">
             <span>Công Cụ Tính Tuổi Thọ Pin</span>
-            <span className="text-sky-400 font-mono font-black">(Battery Longevity Calculator)</span>
+            <span className="text-sky-400 tabular-nums font-black">(Battery Longevity Calculator)</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-            Mô phỏng chính xác thời lượng hoạt động (theo ngày, tháng hoặc chu kỳ sạc) dựa trên dòng tiêu thụ thực tế của từng thiết bị và mật độ năng lượng của các dòng pin Hbattery.
+            Mô phỏng chính xác thời lượng hoạt động (theo ngày, tháng hoặc chu kỳ sạc) dựa trên dòng tiêu thụ thực tế của từng thiết bị và mật độ năng lượng của các dòng pin HBattery.
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start md:self-auto">
-          <div className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 font-mono flex items-center gap-2">
+          <div className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 tabular-nums flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span>Thuật toán chuẩn IEC 60086</span>
           </div>
@@ -333,7 +334,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
           
           {/* Step 1: Device Selection */}
           <div>
-            <label className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5 mb-2.5">
+            <label className="text-xs tabular-nums font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5 mb-2.5">
               <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs">1</span>
               <span>Chọn loại thiết bị của bạn:</span>
             </label>
@@ -351,7 +352,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
                     }`}
                   >
                     <div>
-                      <div className="text-[10px] uppercase font-mono text-slate-400 mb-0.5 truncate">
+                      <div className="text-[10px] uppercase tabular-nums text-slate-400 mb-0.5 truncate">
                         {device.category}
                       </div>
                       <div className="text-xs font-bold leading-snug line-clamp-2">
@@ -359,7 +360,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
                       </div>
                     </div>
                     {isSelected && (
-                      <div className="mt-2 flex items-center gap-1 text-[10px] text-sky-400 font-bold font-mono">
+                      <div className="mt-2 flex items-center gap-1 text-[10px] text-sky-400 font-bold tabular-nums">
                         <CheckCircle2 className="w-3 h-3 text-sky-400" />
                         <span>Đã chọn</span>
                       </div>
@@ -375,9 +376,9 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
 
           {/* Step 2: Battery Selection from Hbattery Catalog */}
           <div>
-            <label className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5 mb-2.5">
+            <label className="text-xs tabular-nums font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5 mb-2.5">
               <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs">2</span>
-              <span>Chọn dòng pin Hbattery muốn đo kiểm:</span>
+              <span>Chọn dòng pin HBattery muốn đo kiểm:</span>
             </label>
             
             <div className="space-y-2">
@@ -406,12 +407,12 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
 
               {/* Quick suggestion pills */}
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-1">
-                <span className="text-[11px] text-slate-400 font-mono shrink-0">Gợi ý nhanh:</span>
+                <span className="text-[11px] text-slate-400 tabular-nums shrink-0">Gợi ý nhanh:</span>
                 {deviceCandidateProducts.slice(0, 3).map(p => (
                   <button
                     key={p.id}
                     onClick={() => setSelectedProductId(p.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold font-mono transition-all shrink-0 cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold tabular-nums transition-all shrink-0 cursor-pointer ${
                       selectedProductId === p.id
                         ? 'bg-sky-500 text-slate-950 font-black shadow-sm'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
@@ -427,12 +428,12 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
           {/* Step 3: Daily Usage & Environmental Adjustments */}
           <div className="bg-slate-950/80 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+              <label className="text-xs tabular-nums font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
                 <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs">3</span>
                 <span>Tần suất sử dụng ước tính:</span>
               </label>
               <div className="text-right">
-                <span className="text-xl sm:text-2xl font-black text-sky-400 font-mono">
+                <span className="text-xl sm:text-2xl font-black text-sky-400 tabular-nums">
                   {dailyUsage}
                 </span>
                 <span className="text-xs text-slate-300 ml-1.5 font-bold">
@@ -452,7 +453,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
               className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400"
             />
 
-            <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+            <div className="flex justify-between text-[10px] text-slate-400 tabular-nums">
               <span>Thấp (ít dùng)</span>
               <span>Trung bình</span>
               <span>Cường độ cao</span>
@@ -462,7 +463,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
             <div className="pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Temperature Selector */}
               <div>
-                <span className="text-[11px] text-slate-400 font-mono block mb-1.5">
+                <span className="text-[11px] text-slate-400 tabular-nums block mb-1.5">
                   Nhiệt độ môi trường hoạt động:
                 </span>
                 <div className="flex gap-1.5">
@@ -501,7 +502,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
 
               {/* High Drain Mode */}
               <div>
-                <span className="text-[11px] text-slate-400 font-mono block mb-1.5">
+                <span className="text-[11px] text-slate-400 tabular-nums block mb-1.5">
                   Chế độ tải thiết bị:
                 </span>
                 <button
@@ -531,7 +532,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
 
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
+                <span className="text-xs tabular-nums font-bold uppercase tracking-wider text-sky-400">
                   KẾT QUẢ ĐO KIỂM THỜI LƯỢNG
                 </span>
                 <span className="text-[10px] bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded-full font-bold">
@@ -541,11 +542,11 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
 
               {/* Big Days Display */}
               <div className="my-6 text-center">
-                <span className="text-[11px] uppercase tracking-widest text-slate-400 font-mono block">
+                <span className="text-[11px] uppercase tracking-widest text-slate-400 tabular-nums block">
                   Thời gian hoạt động dự kiến
                 </span>
                 <div className="flex items-baseline justify-center gap-2 mt-1">
-                  <span className="text-5xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-white to-sky-300 tracking-tight drop-shadow-[0_0_20px_rgba(56,189,248,0.5)] font-mono">
+                  <span className="text-5xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-white to-sky-300 tracking-tight drop-shadow-[0_0_20px_rgba(56,189,248,0.5)] tabular-nums">
                     {calculationResult?.daysExpected}
                   </span>
                   <span className="text-2xl sm:text-3xl font-black text-sky-400">
@@ -577,7 +578,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
               </div>
 
               {/* Detailed metrics breakdown */}
-              <div className="bg-slate-950/80 rounded-2xl p-4 border border-slate-800/80 space-y-2 text-xs font-mono">
+              <div className="bg-slate-950/80 rounded-2xl p-4 border border-slate-800/80 space-y-2 text-xs tabular-nums">
                 <div className="flex justify-between text-slate-400">
                   <span>Dung lượng danh định pin:</span>
                   <span className="text-white font-bold">{selectedProduct.capacity}</span>
@@ -611,11 +612,11 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] text-sky-400 font-mono font-bold uppercase block truncate">
+                  <span className="text-[10px] text-sky-400 tabular-nums font-bold uppercase block truncate">
                     {selectedProduct.series}
                   </span>
                   <h4 className="text-xs sm:text-sm font-bold text-white truncate">
-                    {selectedProduct.name}
+                    <FormattedProductName name={selectedProduct.name} hClassName="text-sky-400" />
                   </h4>
                   <div className="flex items-baseline gap-2 mt-0.5">
                     <span className="text-sm font-black text-sky-400">
@@ -644,7 +645,7 @@ export const BatteryLongevityCalculator: React.FC<BatteryLongevityCalculatorProp
                   className="px-3 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-sky-500/25 cursor-pointer"
                 >
                   <ShoppingCart className="w-3.5 h-3.5" />
-                  <span>Mua dòng pin này</span>
+                  <span>Chọn đặt hàng</span>
                 </button>
               </div>
             </div>

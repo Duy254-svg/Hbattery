@@ -11,7 +11,11 @@ export type ChemistryType =
   | 'li-ion'
   | 'lifepo4'
   | 'na-ion'
-  | 'solar';
+  | 'solar'
+  | 'lipo'
+  | 'solid-state'
+  | 'zn-fe-gel'
+  | 'li-socl2';
 
 export type BatterySize = 
   | 'AA' 
@@ -69,6 +73,10 @@ export type BatterySize =
   | 'LiFePO4-48V'
   | 'Na-18650'
   | 'Na-32140'
+  | 'Na-12V-25Ah'
+  | 'Na-12V-50Ah'
+  | 'Na-12V-100Ah'
+  | 'Na-24V-100Ah'
   | 'Solar-60W'
   | 'Solar-100W'
   | 'Solar-200W'
@@ -81,7 +89,34 @@ export type BatterySize =
   | 'SR726SW'
   | 'CR2012'
   | 'CR2354'
-  | '3R12';
+  | '3R12'
+  | 'LiPo-1S'
+  | 'LiPo-2S'
+  | 'LiPo-3S'
+  | 'LiPo-4S'
+  | 'LiPo-6S'
+  | 'SolidState-Cell'
+  | 'SolidState-12V'
+  | 'SolidState-24V'
+  | 'SolidState-48V'
+  | 'SolidState-12V-1000Ah'
+  | 'Na-12V-1000Ah'
+  | 'LiFePO4-12V-1000Ah'
+  | '12V-70Ah-AGM'
+  | '12V-150Ah'
+  | '12V-22Ah-Graphene'
+  | '12V-200Ah'
+  | '14500'
+  | '16340'
+  | '18350'
+  | 'CR2412'
+  | 'CR1625'
+  | 'SR936SW'
+  | 'SR521SW'
+  | 'LiFePO4-48V-200Ah'
+  | 'FR20'
+  | 'ER26500'
+  | 'ER34615';
 
 export interface PackOption {
   id: string;
@@ -103,6 +138,7 @@ export interface BatteryProduct {
   voltage: string; // "1.5V", "3.0V", "9.0V", "12V", "1.45V"
   capacity: string; // "3000 mAh", "1500 mAh", "225 mAh"
   shelfLifeYears: number; // 5, 10, 15, 20
+  shelfLifeText?: string; // e.g. "8 tháng", "10 năm"
   operatingTemp: string; // "-40°C đến 60°C"
   badge?: string; // "Bán chạy nhất", "Bền gấp 10 lần", "Chống rò rỉ 100%"
   description: string;
@@ -130,6 +166,8 @@ export interface CartItem {
   productId: string;
   packId: string;
   quantity: number;
+  selected?: boolean;
+  note?: string;
 }
 
 export interface DeviceRecommendation {

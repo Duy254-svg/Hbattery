@@ -1,26 +1,28 @@
 import React from 'react';
 import { BatteryProduct, PackOption } from '../types/battery';
 import { BatteryVisual } from './BatteryVisual';
-import { ShoppingCart, Check, Info, Star } from 'lucide-react';
+import { FormattedProductName } from './BrandLogo';
+import { ShoppingCart, Check, Info, Star, Zap } from 'lucide-react';
 
 interface ProductCardProps {
   product: BatteryProduct;
   onAddToCart: (product: BatteryProduct, pack: PackOption) => void;
   onViewDetails: (product: BatteryProduct) => void;
+  onOrderNow: (product: BatteryProduct, pack: PackOption) => void;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onAddToCart,
-  onViewDetails
+  onViewDetails,
+  onOrderNow
 }) => {
-  // Local state for selected pack option
   const [selectedPackId, setSelectedPackId] = React.useState<string>(
-    product.packOptions.find(p => p.isPopular)?.id || product.packOptions[0].id
+    product.packOptions.find((p) => p.isPopular)?.id || product.packOptions[0].id
   );
   const [isAdded, setIsAdded] = React.useState(false);
 
-  const currentPack = product.packOptions.find(p => p.id === selectedPackId) || product.packOptions[0];
+  const currentPack = product.packOptions.find((p) => p.id === selectedPackId) || product.packOptions[0];
   const unitPrice = Math.round(currentPack.price / currentPack.count);
 
   const handleAdd = () => {
@@ -29,41 +31,39 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     setTimeout(() => setIsAdded(false), 1500);
   };
 
-  return (
-    <div className="group bg-white rounded-3xl border border-slate-200/90 hover:border-sky-400 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative">
-      
-      {/* Top badges - To rõ, đẹp */}
-      <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          {product.badge ? (
-            <span className="bg-sky-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow-md">
-              {product.badge}
-            </span>
-          ) : (
-            <span className="bg-slate-900/90 backdrop-blur-xs text-sky-400 text-xs font-mono font-bold px-2.5 py-1 rounded-full border border-slate-700">
-              {product.code}
-            </span>
-          )}
-          {product.isRechargeable && (
-            <span className="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1">
-              <span>⚡ Sạc được</span>
-            </span>
-          )}
-        </div>
+  const shelfLabel = product.isSolar
+    ? `Bền ${product.shelfLifeYears} năm`
+    : `Lưu ${product.shelfLifeText || (product.shelfLifeYears < 1 ? `${Math.round(product.shelfLifeYears * 12)} tháng` : `${product.shelfLifeYears} năm`)}`;
 
-        <div className="flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-full shadow-sm text-xs font-black text-slate-800 border border-slate-200">
-          <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+  const unitWord = product.isSolar
+    ? 'tấm'
+    : ['lead-acid-vrla', 'lifepo4', 'solid-state'].includes(product.chemistry) ||
+      product.size.startsWith('Na-12V') ||
+      product.size.startsWith('Na-24V')
+    ? 'bình'
+    : 'viên';
+
+  return (
+    <div className="group bg-slate-900 rounded-3xl border border-slate-800 hover:border-sky-400/80 shadow-lg hover:shadow-[0_14px_30px_-8px_rgba(14,165,233,0.22),0_8px_16px_-6px_rgba(2,6,23,0.6)] transition-all duration-200 ease-out flex flex-col justify-between overflow-hidden text-white">
+      {/* Clean Top Metadata Strip (Zero overlap with battery visual) */}
+      <div className="px-4 pt-3.5 pb-2 flex items-center justify-between gap-2 border-b border-slate-800/90 bg-slate-950/60">
+        <span className="text-xs font-extrabold text-sky-400 tabular-nums truncate">
+          {product.code}
+        </span>
+
+        <div className="flex items-center gap-1 text-xs font-bold text-slate-200 tabular-nums shrink-0">
+          <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
           <span>{product.rating}</span>
           <span className="text-[11px] text-slate-400 font-normal">({product.reviewCount})</span>
         </div>
       </div>
 
-      {/* Visual illustration of the battery with signature blue H */}
-      <div 
+      {/* Dark Studio Visual Stage with Radial Rim Spotlight */}
+      <div
         onClick={() => onViewDetails(product)}
-        className="pt-12 pb-6 bg-gradient-to-b from-slate-50 to-white flex items-center justify-center cursor-pointer relative overflow-hidden group-hover:bg-sky-50/20 transition-colors"
+        className="py-2 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.2)_0%,rgba(30,41,59,0.85)_58%,rgba(15,23,42,1)_100%)] border-b border-slate-800/80 flex items-center justify-center cursor-pointer relative overflow-hidden group-hover:bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.28)_0%,rgba(30,41,59,0.9)_58%,rgba(15,23,42,1)_100%)] transition-colors"
       >
-        <div className="transform group-hover:scale-105 transition-transform duration-300">
+        <div className="w-full transform group-hover:scale-[1.03] transition-transform duration-200">
           <BatteryVisual
             size={product.size}
             chemistry={product.chemistry}
@@ -73,95 +73,86 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             packCount={currentPack.count}
           />
         </div>
-
-        {/* Quick view hover icon */}
-        <div className="absolute bottom-3 right-3 bg-white/95 p-2 rounded-xl border border-slate-200 text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
-          <Info className="w-4 h-4 text-sky-500" />
-        </div>
       </div>
 
       {/* Product Content Details */}
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+      <div className="p-5 pt-3.5 flex-1 flex flex-col justify-between">
         <div>
-          {/* Series & Size specs */}
-          <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <span className="font-mono text-xs sm:text-sm font-black text-white bg-slate-950 px-2.5 py-1 rounded-lg">
+          {/* Clean Unboxed Technical Metadata */}
+          <div className="flex items-center gap-1.5 mb-2 flex-wrap text-xs">
+            <span className="tabular-nums font-black text-sky-300 bg-slate-950 border border-slate-700/80 px-2 py-0.5 rounded-md">
               {product.size}
             </span>
-            <span className="text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200">
+            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="font-extrabold text-sky-400 tabular-nums">
               {product.voltage}
             </span>
-            <span className="text-xs text-slate-500 font-medium">
-              Lưu trữ {product.shelfLifeYears} năm
+            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="text-slate-400 font-medium tabular-nums">
+              {shelfLabel}
             </span>
           </div>
 
-          {/* Product Title: Highlight sky-blue H */}
-          <h3 
+          {/* Product Title */}
+          <h3
             onClick={() => onViewDetails(product)}
-            className="font-black text-slate-900 text-lg group-hover:text-sky-600 transition-colors cursor-pointer leading-snug line-clamp-1"
+            className="font-black text-white text-base sm:text-lg group-hover:text-sky-400 transition-colors cursor-pointer leading-snug line-clamp-2"
           >
-            <span className="text-sky-500 font-black">H</span>
-            <span>{product.name.replace(/^Hbattery\s*/, 'battery ')}</span>
+            <FormattedProductName name={product.name} hClassName="text-sky-400" />
           </h3>
 
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-400 mt-1 line-clamp-2 leading-relaxed">
             {product.tagline}
           </p>
 
-          {/* Technical Specs Summary (Clean, no suggestion fluff) */}
-          <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+          {/* Technical Specs Summary */}
+          <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-300 bg-slate-950/75 p-2.5 rounded-xl border border-slate-800">
             <div>
               <span className="text-slate-400 block text-[10px]">
-                {product.isSolar ? 'Công suất Solar:' : 'Dung lượng:'}
+                {product.isSolar ? 'Công suất Solar' : 'Dung lượng'}
               </span>
-              <strong className="text-slate-800 font-bold">{product.capacity}</strong>
+              <strong className="text-white font-bold tabular-nums">{product.capacity}</strong>
             </div>
             <div>
               <span className="text-slate-400 block text-[10px]">
-                {product.isRechargeable ? 'Khả năng nạp sạc:' : 'Chống rò rỉ:'}
+                {product.isSolar ? 'Chuẩn bảo vệ' : product.isRechargeable ? 'Khả năng nạp sạc' : 'Chống rò rỉ'}
               </span>
-              <strong className="text-emerald-600 font-bold flex items-center gap-1">
-                {product.isRechargeable ? (
-                  <>
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Tái sạc {product.rechargeCycles ? `${product.rechargeCycles.toLocaleString()} lần` : '500+ lần'}</span>
-                  </>
-                ) : (
-                  '100% An toàn'
-                )}
+              <strong className="text-emerald-400 font-bold tabular-nums">
+                {product.isSolar
+                  ? 'Kháng nước IP68'
+                  : product.isRechargeable
+                  ? `Tái sạc ${product.rechargeCycles ? `${product.rechargeCycles.toLocaleString()} lần` : '500+ lần'}`
+                  : '100% An toàn'}
               </strong>
             </div>
           </div>
         </div>
 
         {/* Pack Option Selector */}
-        <div className="mt-4 pt-3.5 border-t border-slate-100">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex justify-between items-center">
-            <span>Quy cách:</span>
-            <span className="text-sky-600 font-bold lowercase">
-              ~{unitPrice.toLocaleString('vi-VN')}₫/viên
+        <div className="mt-4 pt-3.5 border-t border-slate-800">
+          <div className="text-xs font-bold text-slate-400 mb-2 flex justify-between items-center">
+            <span>Quy cách đóng gói:</span>
+            <span className="text-sky-400 font-bold tabular-nums">
+              ~{unitPrice.toLocaleString('vi-VN')}₫/{unitWord}
             </span>
           </div>
 
-          {/* Pack pills */}
           <div className="grid grid-cols-2 gap-2">
             {product.packOptions.map((pack) => {
               const isSelected = pack.id === selectedPackId;
               return (
                 <button
                   key={pack.id}
+                  type="button"
                   onClick={() => setSelectedPackId(pack.id)}
-                  className={`p-2 rounded-xl text-xs font-bold text-left transition-all border cursor-pointer ${
+                  className={`p-2 rounded-xl text-xs font-bold text-left transition-colors border cursor-pointer ${
                     isSelected
-                      ? 'bg-sky-500 text-white border-sky-500 shadow-sm'
-                      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                      ? 'bg-sky-500 text-slate-950 border-sky-400 shadow-xs'
+                      : 'bg-slate-950/80 hover:bg-slate-800 text-slate-200 border-slate-800 hover:border-slate-600'
                   }`}
                 >
-                  <div className="truncate text-xs font-bold">
-                    <span>{pack.name}</span>
-                  </div>
-                  <div className={`text-xs font-black mt-0.5 ${isSelected ? 'text-white' : 'text-slate-950'}`}>
+                  <div className="truncate text-xs font-bold">{pack.name}</div>
+                  <div className={`text-xs font-black mt-0.5 tabular-nums ${isSelected ? 'text-slate-950' : 'text-white'}`}>
                     {pack.price.toLocaleString('vi-VN')}₫
                   </div>
                 </button>
@@ -169,34 +160,36 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             })}
           </div>
 
-          {/* Price display & Add to cart button */}
-          <div className="mt-4 pt-3.5 flex items-center justify-between gap-3">
-            <div>
-              <span className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+          {/* Price & Action Buttons */}
+          <div className="mt-4 pt-3.5 border-t border-slate-800 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xl sm:text-2xl font-black text-white tracking-tight tabular-nums">
                 {currentPack.price.toLocaleString('vi-VN')}₫
               </span>
+
+              <button
+                type="button"
+                onClick={() => onViewDetails(product)}
+                className="flex items-center gap-1 text-xs text-slate-300 hover:text-sky-400 font-bold transition-colors cursor-pointer py-1 px-2.5 rounded-lg border border-slate-700 hover:border-sky-400 bg-slate-800/80"
+              >
+                <Info className="w-3.5 h-3.5" />
+                <span>Chi tiết</span>
+              </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
-                onClick={() => onViewDetails(product)}
-                className="p-3 rounded-xl border border-slate-200 text-slate-600 hover:text-sky-600 hover:border-sky-300 transition-colors cursor-pointer"
-                title="Xem thông số kỹ thuật"
-              >
-                <Info className="w-4 h-4" />
-              </button>
-
-              <button
+                type="button"
                 onClick={handleAdd}
-                className={`flex items-center gap-2 px-4 py-3 rounded-xl font-black text-xs sm:text-sm transition-all shadow-sm cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-colors cursor-pointer border whitespace-nowrap ${
                   isAdded
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-950 hover:bg-slate-800 text-white'
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : 'bg-slate-800 hover:bg-slate-700 text-white border-slate-700 hover:border-slate-500'
                 }`}
               >
                 {isAdded ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-200" />
+                    <Check className="w-4 h-4 text-emerald-100" />
                     <span>Đã thêm</span>
                   </>
                 ) : (
@@ -206,17 +199,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   </>
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => onOrderNow(product, currentPack)}
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+              >
+                <Zap className="w-4 h-4 fill-slate-950" />
+                <span>Đặt hàng</span>
+              </button>
             </div>
           </div>
 
-          {/* Safety note footer */}
-          <div className="mt-2.5 text-[11px] text-amber-800 bg-amber-50/80 rounded-lg px-2 py-1 text-center font-bold">
-            ⚠ Pin sơ cấp & ắc quy Hbattery chính hãng
+          {/* Clean Status Note */}
+          <div className="mt-2.5 text-[11px] text-slate-400 text-center font-semibold truncate">
+            {product.isSolar
+              ? 'Tấm pin quang điện Solar chính hãng HBattery'
+              : product.isRechargeable
+              ? `Pin & ắc quy sạc lại · Tái nạp ${product.rechargeCycles ? `${product.rechargeCycles.toLocaleString()} lần` : 'nhiều lần'}`
+              : 'Pin dùng 1 lần chính hãng HBattery · Chống rò rỉ 100%'}
           </div>
         </div>
-
       </div>
-
     </div>
   );
 };
